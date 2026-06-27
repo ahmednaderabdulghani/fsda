@@ -1,0 +1,122 @@
+{
+  "hitStyles": {},
+  "mainContainerId": "0",
+  "pages": [
+    {
+      "id": "page_shield_ops",
+      "name": "🛡️ مراجعة وثائق التأمين",
+      "layouts": [
+        {
+          "viewMode": false,
+          "dsl": {
+            "widgetName": "MainContainer",
+            "backgroundColor": "#0F0F12",
+            "topRow": 0,
+            "bottomRow": 1200,
+            "leftColumn": 0,
+            "rightColumn": 64,
+            "type": "CANVAS_WIDGET",
+            "detachFromLayout": true,
+            "children": [
+              {
+                "widgetName": "lbl_title",
+                "type": "TEXT_WIDGET",
+                "text": "🛡️ Insurance Shield - لوحة التدقيق والاعتماد البشري",
+                "fontSize": "HEADING1",
+                "fontStyle": "BOLD",
+                "textColor": "#D4AF37",
+                "topRow": 2,
+                "bottomRow": 6,
+                "leftColumn": 2,
+                "rightColumn": 62
+              },
+              {
+                "widgetName": "tbl_pending_docs",
+                "type": "TABLE_WIDGET_V2",
+                "sourceData": "{{fetch_pending_docs.data}}",
+                "topRow": 8,
+                "bottomRow": 60,
+                "leftColumn": 2,
+                "rightColumn": 26,
+                "primaryColumns": {
+                  "extracted_name": { "id": "extracted_name", "alias": "الاسم المستخرج ذكائياً" },
+                  "phone": { "id": "phone", "alias": "رقم الهاتف" }
+                }
+              },
+              {
+                "widgetName": "img_preview",
+                "type": "IMAGE_WIDGET",
+                "imageUrl": "{{tbl_pending_docs.selectedRow.document_url}}",
+                "topRow": 8,
+                "bottomRow": 35,
+                "leftColumn": 28,
+                "rightColumn": 62,
+                "boxShadow": "NONE",
+                "borderRadius": "8px"
+              },
+              {
+                "widgetName": "frm_verification",
+                "type": "FORM_WIDGET",
+                "backgroundColor": "#16161a",
+                "topRow": 37,
+                "bottomRow": 65,
+                "leftColumn": 28,
+                "rightColumn": 62,
+                "children": [
+                  {
+                    "widgetName": "canvas_form",
+                    "type": "CANVAS_WIDGET",
+                    "children": [
+                      {
+                        "widgetName": "inp_name",
+                        "type": "INPUT_WIDGET_V2",
+                        "label": "الاسم بالكامل (تعديل بشري)",
+                        "defaultText": "{{tbl_pending_docs.selectedRow.extracted_name}}",
+                        "topRow": 2,
+                        "bottomRow": 6,
+                        "leftColumn": 2,
+                        "rightColumn": 62
+                      },
+                      {
+                        "widgetName": "inp_id",
+                        "type": "INPUT_WIDGET_V2",
+                        "label": "الرقم القومي / رقم الرخصة",
+                        "defaultText": "{{tbl_pending_docs.selectedRow.extracted_id}}",
+                        "topRow": 8,
+                        "bottomRow": 12,
+                        "leftColumn": 2,
+                        "rightColumn": 62
+                      },
+                      {
+                        "widgetName": "btn_approve",
+                        "type": "BUTTON_WIDGET",
+                        "text": "✅ اعتماد وتفعيل البوليصة",
+                        "buttonColor": "#D4AF37",
+                        "onClick": "{{approve_doc.run().then(() => fetch_pending_docs.run())}}",
+                        "topRow": 15,
+                        "bottomRow": 19,
+                        "leftColumn": 32,
+                        "rightColumn": 62
+                      },
+                      {
+                        "widgetName": "btn_reject",
+                        "type": "BUTTON_WIDGET",
+                        "text": "❌ رفض المستند",
+                        "buttonColor": "#FF6B00",
+                        "onClick": "{{reject_doc.run().then(() => fetch_pending_docs.run())}}",
+                        "topRow": 15,
+                        "bottomRow": 19,
+                        "leftColumn": 2,
+                        "rightColumn": 30
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
